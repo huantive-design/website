@@ -19,11 +19,6 @@ export function ContentCarousel({ label, children }: ContentCarouselProps) {
               {item}
             </div>
           ))}
-          {items.map((item, index) => (
-            <div className="content-carousel-item" key={`loop-${index}`} aria-hidden="true">
-              {item}
-            </div>
-          ))}
         </div>
       </div>
     </div>
