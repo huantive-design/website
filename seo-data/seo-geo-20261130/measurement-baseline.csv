@@ -1,0 +1,5 @@
+metric,source,current_value,note
+GSC 90 days non-brand procurement impressions/clicks,GSC export required,N/A,No fresh export available in current accessible context
+GA4 organic landing pages and lead events,GA4 export/realtime report required,N/A,Do not infer from inaccessible dashboard
+quote_click / lead_intent code,components/TrackedLink.tsx,implemented,GA4 UI verification still required
+form_submit / generate_lead code,components/InquiryForm.tsx + TrackedLink,implemented,Only successful form submission should count as lead

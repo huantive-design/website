@@ -3,13 +3,22 @@ import { InquiryForm } from "@/components/InquiryForm";
 import { TrackedContactLink } from "@/components/TrackedContactLink";
 import { site, whatsappLink } from "@/lib/site";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Contact Us | HUANTIVE",
   description: "Contact HUANTIVE for massage device OEM, ODM, wholesale and private-label inquiries.",
   alternates: { canonical: "/contact" },
 };
 
 type ContactPageProps = { searchParams: Promise<{ product?: string; intent?: string }> };
+
+export async function generateMetadata({ searchParams }: ContactPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  if (!params.product && !params.intent) return baseMetadata;
+  return {
+    ...baseMetadata,
+    robots: { index: false, follow: true },
+  };
+}
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
   const params = await searchParams;

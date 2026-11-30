@@ -44,6 +44,7 @@ export function trackConversion({ event, category, label, value }: TrackingPaylo
   }
 
   if (event === "quote_click") {
+    window.dataLayer.push({ event: "lead_intent", lead_source: category, lead_label: label });
     window.gtag?.("event", "lead_intent", {
       event_category: category,
       event_label: label,

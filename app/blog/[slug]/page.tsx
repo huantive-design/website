@@ -49,9 +49,9 @@ const labels: Record<string, { faq: string; links: string; sources: string; disc
 
 const pathPrompts: Record<BlogIntentGroup, { label: string; title: string; body: string; primary: { label: string; href: string }; secondary: { label: string; href: string } }> = {
   procurement: {
-    label: "RFQ-ready topic",
-    title: "Use this article as a quotation checklist.",
-    body: "This page targets manufacturer, OEM, MOQ, wholesale or supplier-selection intent. If you are comparing factories, move from the article into model shortlisting and RFQ preparation.",
+    label: "RFQ checklist",
+    title: "Use this article to prepare a clearer quotation request.",
+    body: "If you are comparing manufacturers, OEM options, MOQ, wholesale terms or supplier fit, move from the article into model shortlisting and RFQ preparation.",
     primary: { label: "Request OEM quotation", href: "/contact?intent=quotation" },
     secondary: { label: "View product platforms", href: "/products" },
   },
@@ -63,9 +63,9 @@ const pathPrompts: Record<BlogIntentGroup, { label: string; title: string; body:
     secondary: { label: "Review OEM process", href: "/oem-odm" },
   },
   informational: {
-    label: "Discovery traffic",
+    label: "Buyer next step",
     title: "If you are sourcing in bulk, continue to the buyer path.",
-    body: "This article can answer consumer or safety questions. For importers, wholesalers and private-label brands, the next step is to compare product platforms, specifications and OEM options instead of stopping at general product research.",
+    body: "This article can answer product or safety questions. For importers, wholesalers and private-label brands, the next step is to compare product platforms, specifications and OEM options instead of stopping at general product research.",
     primary: { label: "View massage gun platforms", href: "/products/category/massage-guns" },
     secondary: { label: "See OEM sourcing options", href: "/oem-odm" },
   },

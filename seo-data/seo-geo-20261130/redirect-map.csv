@@ -1,0 +1,2 @@
+old_url,new_url,reason,http_status,rollback
+N/A,N/A,No safe redirect implemented in this batch because duplicate GEO slug was not present in current code and GSC evidence was not available.,N/A,N/A
