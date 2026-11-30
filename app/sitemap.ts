@@ -23,6 +23,10 @@ const priorityBlogSlugs = new Set([
   "eye-massager-factory-stock-wholesale-ht-022067",
   "massage-device-factory-for-distributors-oem-wholesale",
   "china-massage-device-factory-stock-oem-private-label",
+  "shiatsu-vs-air-compression-foot-massagers",
+  "foot-and-calf-massager-vs-foot-only-models",
+  "massage-pillow-vs-full-back-massage-cushion",
+  "calf-compression-sleeves-vs-recovery-boots",
 ]);
 
 const priorityProductSlugs = new Set([

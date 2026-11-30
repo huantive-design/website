@@ -476,8 +476,8 @@ body{background:var(--tb-bg)}
   .wa-float{right:8px}
 }
 /* Product SEO remediation: keep mobile fixed CTAs from covering content and prevent WhatsApp hover overflow. */
-@media(max-width:980px){body{padding-bottom:88px}.mobile-sticky{z-index:65}.product-hero{padding-bottom:112px}.wa-float:hover,.wa-float:focus-visible{max-width:46px}}
-@media(min-width:981px){.wa-float:hover,.wa-float:focus-visible{transform:translateY(-50%) translateX(0);right:0;max-width:196px}.wa-float-text{padding-right:16px}}
+@media(max-width:980px){body{padding-bottom:88px}.mobile-sticky{position:fixed;left:0;right:0;bottom:0;z-index:65;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 15px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--tb-line);box-shadow:0 -12px 30px rgba(0,0,0,.08)}.mobile-sticky a{display:flex;min-height:46px;align-items:center;justify-content:center;border:1px solid var(--tb-ink);background:var(--tb-ink);color:#fff;font:700 13px "Manrope",sans-serif}.mobile-sticky a+ a{background:#fff;color:var(--tb-ink)}.product-hero{padding-bottom:112px}.wa-float:hover,.wa-float:focus-visible{max-width:46px}.contact-page{padding-top:92px}}
+@media(min-width:981px){.mobile-sticky{display:none}.wa-float:hover,.wa-float:focus-visible{transform:translateY(-50%) translateX(0);right:0;max-width:196px}.wa-float-text{padding-right:16px}}
 
 
 /* Interactive product gallery: vertical thumbnails on desktop, horizontal strip on mobile. */
@@ -1339,3 +1339,9 @@ body{background:var(--tb-bg)}
 .contact-trust-box li{margin:0 0 6px}
 .rfq-microcopy{margin:10px 0 0;color:var(--tb-muted);font-size:13px;line-height:1.45}
 @media(max-width:640px){.home-rfq-shortcut{display:grid;margin-block:12px;padding:16px}.home-rfq-shortcut .button,.blog-head-actions .button{width:100%}}
+
+/* Mobile sample/MOQ sticky CTA correction. */
+@media(max-width:980px){
+  body{padding-bottom:72px}
+  .mobile-sticky a:last-child{background:#fff;color:var(--tb-ink);border-color:var(--tb-ink)}
+}

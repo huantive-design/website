@@ -40,16 +40,16 @@ export type ProductSpecs = {
  * change to MOQ, lead time or warranty never has to be edited product by product.
  */
 export const tradeTerms = {
-  moqBranding: "MOQ tiers: 100 / 200 / 500 pcs, subject to actual model and customization scope",
-  moqColor: "Logo, packaging, manual and color requirements are quoted against the selected 100 / 200 / 500 pcs tier",
+  moqBranding: "Sample trial orders are supported; MOQ is flexible and confirmed by model, quantity and customization scope",
+  moqColor: "Logo, packaging, manual and color requirements are quoted after the selected model, sample needs and order scope are confirmed",
   accessoryScope: "Included accessories are confirmed by selected model, bill of materials and approved quotation",
   packagingScope: "Retail box, manual language, carton data and private-label artwork are confirmed by model and order scope",
   complianceScope: "Applicable test reports and conformity documents are confirmed by exact model, certificate holder, standard, date and destination market before quotation",
   warranty: "12-month quality warranty",
-  leadTime: "20-30 working days for orders below 5,000 pcs; negotiated above that volume",
-  paymentBulk: "Bulk orders: 30% T/T on PI confirmation, 70% balance before shipment",
-  paymentSmall: "Small orders: 100% T/T on PI confirmation",
-  quoteValidity: "Quotations valid for one month",
+  leadTime: "Lead time is confirmed by model, sample approval status, order quantity and customization scope",
+  paymentBulk: "Bulk order payment terms are confirmed on the pro-forma invoice",
+  paymentSmall: "Sample and trial order payment terms are confirmed on the pro-forma invoice",
+  quoteValidity: "Quotation validity is confirmed on the pro-forma invoice",
 };
 
 export type Category = {
@@ -2140,7 +2140,7 @@ export const products: Product[] = [
     faqs: [
       { q: "What makes this Mini fascia gun different from the two-head model?", a: "The supplied attribute sheet lists a brushless motor, two speed levels, one massage head and under-36 dB noise reference." },
       { q: "Which colors are shown in the supplied files?", a: "The supplied attribute sheet lists black, pink, green and white." },
-      { q: "Can this be used for OEM quotation?", a: "Yes. Logo, color, retail packaging and manual language can be reviewed against the selected 100 / 200 / 500 pcs MOQ tier, but final model and packaging data should be confirmed first." }
+      { q: "Can this be used for OEM quotation?", a: "Yes. Logo, color, retail packaging and manual language can be reviewed against the selected model, sample needs and order scope, but final model and packaging data should be confirmed first." }
     ],
     imageAlts: ["One head Mini fascia gun OEM supplier main image", "Low noise Mini massage gun product angle", "Brushless Mini fascia gun wholesale image", "Portable one head fascia gun product view", "Private label Mini fascia gun color image"],
   },

@@ -23,7 +23,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           </dl>
         ) : product.procurementNotes?.[0] ? <p className="card-proof">{product.procurementNotes[0]}</p> : null}
         <div className="tag-list">{product.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-        <div className="card-actions"><Link href={`/products/${product.slug}`}>View details</Link><TrackedLink href={`/contact?intent=quotation&product=${product.slug}`} tracking={{ event: "quote_click", category: "product_card", label: product.slug }}>Get quote →</TrackedLink></div>
+        <div className="card-actions"><Link href={`/products/${product.slug}`}>View details</Link><TrackedLink href={`/contact?intent=sample&product=${product.slug}`} tracking={{ event: "quote_click", category: "product_card", label: `${product.slug}:sample_moq` }}>Ask sample &amp; MOQ →</TrackedLink></div>
       </div>
     </article>
   );

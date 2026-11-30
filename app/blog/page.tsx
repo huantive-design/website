@@ -45,7 +45,7 @@ export default function BlogIndexPage() {
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Blog</span></nav>
           <h1>Massage device OEM sourcing guides for importers</h1>
           <p className="blog-lede">
-            Compare massage device factories, MOQ tiers, sample routes, private-label packaging, compliance documents and lead time before sending a quotation request.
+            Compare massage device factories, sample routes, flexible MOQ scope, private-label packaging, compliance documents and lead time before sending a quotation request.
           </p>
           <div className="blog-head-actions">
             <Link className="button button-primary" href="/contact?intent=quotation">Request OEM quotation</Link>

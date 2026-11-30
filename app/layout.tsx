@@ -7,6 +7,7 @@ import { siteUrl } from "@/lib/url";
 import { MotionEffects } from "@/components/MotionEffects";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { MobileActions } from "@/components/MobileActions";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main>{children}</main>
         <Footer />
+        <MobileActions />
         <WhatsAppButton />
       </body>
     </html>

@@ -93,7 +93,7 @@ export default function Home() {
             <p>Source massage guns, neck and shoulder massagers, foot and leg recovery devices, pillows and targeted massagers from a China factory serving private-label, retail and distribution programs.</p>
             <div className="tb-hero-actions">
               <TrackedLink className="button button-dark" href="/contact?intent=quotation" tracking={{ event: "quote_click", category: "home_hero", label: "factory_quote" }}>Request factory quote</TrackedLink>
-              <TrackedLink className="button button-outline" href="/contact?intent=sample" tracking={{ event: "quote_click", category: "home_hero", label: "sample_and_moq" }}>Get sample & MOQ</TrackedLink>
+              <TrackedLink className="button button-outline" href="/contact?intent=sample" tracking={{ event: "quote_click", category: "home_hero", label: "sample_and_moq" }}>Ask sample &amp; MOQ</TrackedLink>
             </div>
           </div>
         </div>
@@ -102,9 +102,9 @@ export default function Home() {
       <section className="home-rfq-shortcut shell" aria-label="Fast quotation path">
         <div>
           <span>Fast RFQ route</span>
-          <strong>Send product direction, MOQ tier and target market — get model fit, lead time and packaging scope.</strong>
+          <strong>Send product direction, sample need, target quantity and market — get model fit, MOQ scope and packaging route.</strong>
         </div>
-        <TrackedLink className="button button-dark" href="/contact?intent=quotation" tracking={{ event: "quote_click", category: "home_rfq_shortcut", label: "fast_rfq" }}>Get MOQ &amp; Lead Time</TrackedLink>
+        <TrackedLink className="button button-dark" href="/contact?intent=sample" tracking={{ event: "quote_click", category: "home_rfq_shortcut", label: "sample_moq" }}>Ask Sample &amp; MOQ</TrackedLink>
       </section>
 
       <section className="featured-category-banner" aria-label="Featured product categories">
@@ -250,7 +250,7 @@ export default function Home() {
               <Link href="/oem-odm">See the process →</Link>
             </article>
             <article>
-              <p>Every quotation includes the <strong>model-specific specification</strong>, packaging and loading data, MOQ, sample policy and lead time.</p>
+              <p>Every quotation includes the <strong>model-specific specification</strong>, sample route, negotiable MOQ scope, packaging and loading data and lead time guidance.</p>
               <Link href="/contact">Request documentation →</Link>
             </article>
           </div>

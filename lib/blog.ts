@@ -2088,7 +2088,7 @@ export const blogPosts: BlogPost[] = [
         table: {
           head: ["Cost line", "Typical driver", "What to request from the factory"],
           rows: [
-            ["Unit price", "Specification, motor type, MOQ tier", "Price at your actual order quantity, not a headline MOQ"],
+            ["Unit price", "Specification, motor type, MOQ scope", "Price at your actual order quantity, not a headline MOQ"],
             ["Duty", "HS line plus origin-specific layers", "Material construction and power type for exact classification"],
             ["Ocean freight", "Carton volume, not unit weight", "Carton dimensions, units per carton, cartons per 20ft and 40ft"],
             ["Battery handling", "Lithium cell classification", "UN38.3 test summary and state-of-charge at packing"],
@@ -2132,7 +2132,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: "What do you need from us to quote accurately?",
-        a: "Destination market, target order quantity, whether you need custom branding or a custom colour, and your preferred shipping mode. MOQ tiers: 100 / 200 / 500 pcs, subject to actual model, current availability and customization scope, so quantity and branding requirements still change the quotation materially.",
+        a: "Destination market, target order quantity, whether you need custom branding or a custom colour, and your preferred shipping mode. sample trial orders are supported and MOQ is flexible by actual model, current availability and customization scope, so quantity and branding requirements still change the quotation materially.",
       },
     ],
     cta: {
@@ -2241,7 +2241,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "How we answer these questions",
         paragraphs: [
-          "We manufacture in Wenzhou, Zhejiang, with a second plant in Anlu, Hubei. MOQ tiers: 100 / 200 / 500 pcs, subject to actual model, current availability and customization scope; logo, manual, packaging or custom colour requirements are confirmed with the quotation.",
+          "We manufacture in Wenzhou, Zhejiang, with a second plant in Anlu, Hubei. sample trial orders are supported and MOQ is flexible by actual model, current availability and customization scope; logo, manual, packaging or custom colour requirements are confirmed with the quotation.",
           "Every set ships with a certified adapter, car plug where applicable, user manual and colour box. Massage heads and inner modules use eco-friendly ABS. Warranty is twelve months. None of that is unusual for a serious supplier, which is precisely why you should ask every supplier to state it in writing.",
         ],
       },

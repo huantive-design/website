@@ -18,9 +18,9 @@ const categoryGuideMap: Record<string, string[]> = {
     "choose-massage-gun-manufacturer-private-label",
   ],
   "neck-shoulder-massagers": ["compare-neck-massager-designs-wholesale-buyers", "wholesale-shiatsu-neck-massagers-specifications"],
-  "leg-massagers": ["air-compression-recovery-boots-oem-sourcing", "build-wholesale-massage-device-product-range"],
-  "foot-massagers": ["build-wholesale-massage-device-product-range"],
-  "massage-pillows-cushions": ["build-wholesale-massage-device-product-range"],
+  "leg-massagers": ["calf-compression-sleeves-vs-recovery-boots", "air-compression-recovery-boots-oem-sourcing", "build-wholesale-massage-device-product-range"],
+  "foot-massagers": ["shiatsu-vs-air-compression-foot-massagers", "foot-and-calf-massager-vs-foot-only-models", "build-wholesale-massage-device-product-range"],
+  "massage-pillows-cushions": ["massage-pillow-vs-full-back-massage-cushion", "wholesale-massage-cushions-features-carton-data", "build-wholesale-massage-device-product-range"],
   "targeted-body-massagers": ["quality-documents-massage-device-buyers-request"],
 };
 
@@ -70,7 +70,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     },
     {
       q: "What is the minimum order quantity?",
-      a: "MOQ tiers are 100 / 200 / 500 pcs, subject to actual model, customization scope and destination market, and is confirmed in writing with your quotation.",
+      a: "Sample trial orders are supported across the product range. MOQ is flexible and confirmed in writing by exact model, target quantity, customization scope and destination market.",
     },
     {
       q: "Can we order samples before production?",
@@ -110,7 +110,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <section className="section shell">
         <div className="section-heading">
           <div><p className="eyebrow">{items.length} product platforms</p><h2>Available platforms in this category.</h2></div>
-          <p>Every platform below uses actual product imagery. Specifications, MOQ and compliance scope are confirmed against the exact model you quote.</p>
+          <p>Every platform below uses actual product imagery. Specifications, sample route, negotiable MOQ and compliance scope are confirmed against the exact model you quote.</p>
         </div>
         <div className="product-grid">{items.map((product, index) => <ProductCard key={product.slug} product={product} index={index} />)}</div>
       </section>
