@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { TrackedContactLink } from "@/components/TrackedContactLink";
 import { TrackedLink } from "@/components/TrackedLink";
@@ -9,7 +10,7 @@ export function Footer() {
     <footer className="footer">
       <div className="shell footer-grid">
         <div>
-          <Link className="brand brand-light" href="/"><span className="brand-mark">H</span>{site.name}</Link>
+          <Link className="brand brand-light" href="/"><span className="brand-mark"><Image src="/brand/huantive-logo.jpg" alt="" width={30} height={30} /></span>{site.name}</Link>
           <p>{site.tagline} for global B2B programs.</p>
         </div>
         <div><h3>Product categories</h3>{categories.map((category) => <Link key={category.slug} href={`/products/category/${category.slug}`}>{category.name}</Link>)}</div>
