@@ -49,6 +49,44 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   if (!category) notFound();
   const items = productsByCategory(category.slug);
   const sourcingGuides = (categoryGuideMap[category.slug] ?? []).map((guideSlug) => getPost(guideSlug)).filter(isBlogPost);
+  const categoryChannelNotes: Record<string, { channel: string; fit: string; buyerFocus: string }[]> = {
+    "massage-guns": [
+      { channel: "Sports recovery retail", fit: "Full-size, thermal or cooling-positioned massage guns", buyerFocus: "Noise, battery, accessory set, grip comfort and sample consistency" },
+      { channel: "Gift and travel retail", fit: "Mini massage guns and compact color options", buyerFocus: "Packaging, color, portability, stocked sampling and MOQ flexibility" },
+      { channel: "Private-label brands", fit: "Existing catalog models for faster launch", buyerFocus: "Logo, packaging, manual language, repeat supply and channel-safe claims" },
+    ],
+    "neck-shoulder-massagers": [
+      { channel: "Wellness retail", fit: "Wearable and wrap-style neck platforms", buyerFocus: "Comfort, heat feel, power route, fabric finish and simple sample testing" },
+      { channel: "Corporate gifting", fit: "Compact cordless or gift-box-ready formats", buyerFocus: "Stocked samples, packaging route, color discussion and MOQ flexibility" },
+      { channel: "E-commerce brands", fit: "Feature-rich neck massagers with clear comparison points", buyerFocus: "Mode logic, charging, imagery, manual language and repeat replenishment" },
+    ],
+    "foot-massagers": [
+      { channel: "Home wellness retail", fit: "Foot-only and foot-plus-calf platforms", buyerFocus: "Heat, air compression, roller comfort, appliance size and carton planning" },
+      { channel: "Senior-care channels", fit: "Seated-use foot massagers with simple operation", buyerFocus: "Control clarity, comfort, sample checks and conservative wording" },
+      { channel: "Wholesale distributors", fit: "Stock-supported model comparison", buyerFocus: "Flexible MOQ, sample route, carton data and repeat supply planning" },
+    ],
+    "leg-massagers": [
+      { channel: "Sports recovery retail", fit: "Calf sleeves and recovery boot platforms", buyerFocus: "Coverage, pressure modes, sizing, controller route and sample fit" },
+      { channel: "Training facilities", fit: "Recovery products for repeated use cases", buyerFocus: "Material comfort, cleaning expectations, storage and replenishment" },
+      { channel: "Private-label recovery brands", fit: "Stocked compression formats", buyerFocus: "Logo, packaging, manual, MOQ and repeat supply after model confirmation" },
+    ],
+    "massage-pillows-cushions": [
+      { channel: "Home comfort retail", fit: "Massage pillows and full-back seat cushions", buyerFocus: "Body coverage, heat, mounting method, power route and upholstery finish" },
+      { channel: "Gift programs", fit: "Compact heated pillows and easy-to-package formats", buyerFocus: "Stocked sampling, gift box route, color discussion and MOQ flexibility" },
+      { channel: "Office wellness", fit: "Chair-mounted cushions and desk-use products", buyerFocus: "Fit dimensions, control logic, comfort and repeat replenishment" },
+    ],
+    "targeted-body-massagers": [
+      { channel: "Focused wellness retail", fit: "Hand, lumbar, ankle and facial formats", buyerFocus: "Comfort, charging, mode logic, packaging and claim-safe positioning" },
+      { channel: "E-commerce testing", fit: "Compact stocked models for niche listings", buyerFocus: "Sample checks, imagery, color discussion and flexible MOQ" },
+      { channel: "Private-label programs", fit: "Selected targeted models", buyerFocus: "Logo, manual, packaging and replenishment after sample approval" },
+    ],
+    "hot-selling": [
+      { channel: "Small wholesale testing", fit: "Popular stocked massage and wellness models", buyerFocus: "Sample availability, flexible MOQ, product fit and quotation-ready data" },
+      { channel: "Gift and retail programs", fit: "Compact or visually clear products", buyerFocus: "Packaging, color, channel fit and repeat replenishment" },
+      { channel: "Private-label starters", fit: "Existing models before deeper customization", buyerFocus: "Logo, manual, packaging discussion and stable supply planning" },
+    ],
+  };
+  const categoryChannels = categoryChannelNotes[category.slug] ?? [];
   const massageGunComparison = category.slug === "massage-guns" ? items.map((product) => ({
     product,
     role:
@@ -101,8 +139,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <h1>{category.heading}</h1>
           <p>{category.intro}</p>
           <div className="button-row">
-            <Link className="button button-primary" href={`/contact?category=${category.slug}`}>Request a quote</Link>
-            <Link className="button button-light" href={`/contact?intent=sample&category=${category.slug}`}>Request a sample</Link>
+            <Link className="button button-primary" href={`/contact?intent=sample&category=${category.slug}`}>Request Sample &amp; MOQ</Link>
+            <Link className="button button-light" href="#buyer-channels">Choose by channel</Link>
           </div>
         </div>
       </section>
@@ -113,6 +151,43 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <p>Every platform below uses actual product imagery. Specifications, sample route, negotiable MOQ and compliance scope are confirmed against the exact model you quote.</p>
         </div>
         <div className="product-grid">{items.map((product, index) => <ProductCard key={product.slug} product={product} index={index} />)}</div>
+      </section>
+
+      <section className="section shell" id="buyer-channels">
+        <div className="section-heading">
+          <div><p className="eyebrow">Buyer channel fit</p><h2>Choose {category.name.toLowerCase()} by sales channel.</h2></div>
+          <p>Use this section to answer the first sourcing question: which stocked product format fits your target customer, then request samples and a flexible MOQ discussion.</p>
+        </div>
+        <div className="channel-fit-grid">
+          {categoryChannels.map((item) => (
+            <article key={item.channel}>
+              <strong>{item.channel}</strong>
+              <span>{item.fit}</span>
+              <p>{item.buyerFocus}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section section-muted">
+        <div className="shell">
+          <div className="section-heading">
+            <div><p className="eyebrow">Stock, sample and replenishment route</p><h2>Start with samples, then plan wholesale or private label.</h2></div>
+            <p>Stock-supported models are available for sample evaluation. MOQ is flexible and confirmed by exact model, quantity, packaging, customization scope and destination market before quotation.</p>
+          </div>
+          <div className="scope-grid">
+            <article><strong>Stocked model testing</strong><p>Shortlist available product formats for sample checks before committing to a larger retail or distributor order.</p></article>
+            <article><strong>Sample and MOQ discussion</strong><p>Confirm sample route, target quantity, color or packaging needs and flexible MOQ scope by selected model.</p></article>
+            <article><strong>Replenishment and private label</strong><p>After model approval, factory capacity supports repeat wholesale supply and private-label discussions by order scope.</p></article>
+          </div>
+          <div className="buyer-question-grid category-buyer-question-grid" aria-label="Five category sourcing questions">
+            <article><strong>Which sales channel fits?</strong><p>Use the channel notes above to match {category.name.toLowerCase()} with retail, e-commerce, distributor, gift, recovery or private-label programs.</p></article>
+            <article><strong>Can I test stocked models?</strong><p>Start with stock-supported product formats for sample checks before a larger order.</p></article>
+            <article><strong>Are samples supported?</strong><p>Request sample evaluation for comfort, function, packaging and market fit before bulk planning.</p></article>
+            <article><strong>Is MOQ flexible?</strong><p>MOQ is confirmed by exact model, quantity, packaging, customization scope and destination market.</p></article>
+            <article><strong>Can I replenish or private label?</strong><p>Plan repeat supply, logo, manual and packaging options after the selected model is approved.</p></article>
+          </div>
+        </div>
       </section>
 
       {massageGunComparison.length > 0 ? (
@@ -146,9 +221,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             <p>Use this category page to shortlist models before asking for samples, quotations or private-label changes.</p>
           </div>
           <div className="scope-grid">
-            <article><strong>Manufacturer fit</strong><p>Confirm the exact platform, function set, target market and channel before comparing pricing.</p></article>
-            <article><strong>OEM / private label</strong><p>Review logo, colour, packaging, manual language and accessory options against your order volume.</p></article>
-            <article><strong>Wholesale checks</strong><p>Ask for model-level specifications, carton data, sample policy, lead time and applicable compliance documents.</p></article>
+            <article><strong>Channel fit</strong><p>Confirm whether the selected product format fits gift, retail, e-commerce, recovery, distributor or private-label channels.</p></article>
+            <article><strong>Sample and MOQ route</strong><p>Start from stock-supported sample checks, then confirm flexible MOQ by exact model, quantity, packaging and customization scope.</p></article>
+            <article><strong>Replenishment and private label</strong><p>Ask for model-level specifications, carton data, repeat supply route, logo or packaging options and applicable documents.</p></article>
           </div>
           {sourcingGuides.length > 0 ? (
             <div className="guide-link-grid category-guide-links">

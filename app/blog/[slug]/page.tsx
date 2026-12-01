@@ -50,24 +50,24 @@ const labels: Record<string, { faq: string; links: string; sources: string; disc
 const pathPrompts: Record<BlogIntentGroup, { label: string; title: string; body: string; primary: { label: string; href: string }; secondary: { label: string; href: string } }> = {
   procurement: {
     label: "RFQ checklist",
-    title: "Use this article to prepare a clearer quotation request.",
-    body: "If you are comparing manufacturers, OEM options, MOQ, wholesale terms or supplier fit, move from the article into model shortlisting and RFQ preparation.",
-    primary: { label: "Request OEM quotation", href: "/contact?intent=quotation" },
-    secondary: { label: "View product platforms", href: "/products" },
+    title: "Move from reading to a stock-supported sample plan.",
+    body: "Use this guide to decide the target channel, stocked model route, sample checks, flexible MOQ discussion and private-label scope before sending an RFQ.",
+    primary: { label: "Request Sample & MOQ", href: "/contact?intent=sample" },
+    secondary: { label: "View stocked product platforms", href: "/products" },
   },
   decision: {
     label: "Buyer decision support",
     title: "Turn the guide into a product shortlist.",
-    body: "Use the comparison points here to judge product fit, packaging scope, test evidence, landed-cost risk or quality-control requirements before selecting samples.",
+    body: "Use the comparison points here to judge channel fit, sample risk, packaging scope, replenishment route and private-label options before selecting models.",
     primary: { label: "Compare product categories", href: "/products" },
-    secondary: { label: "Review OEM process", href: "/oem-odm" },
+    secondary: { label: "Ask sample and MOQ", href: "/contact?intent=sample" },
   },
   informational: {
     label: "Buyer next step",
-    title: "If you are sourcing in bulk, continue to the buyer path.",
-    body: "This article can answer product or safety questions. For importers, wholesalers and private-label brands, the next step is to compare product platforms, specifications and OEM options instead of stopping at general product research.",
-    primary: { label: "View massage gun platforms", href: "/products/category/massage-guns" },
-    secondary: { label: "See OEM sourcing options", href: "/oem-odm" },
+    title: "If you are sourcing in bulk, continue to stocked model comparison.",
+    body: "This article can answer product or safety questions. For importers, wholesalers and private-label brands, the next step is to compare channels, stocked samples, flexible MOQ and replenishment options.",
+    primary: { label: "View product platforms", href: "/products" },
+    secondary: { label: "Request sample route", href: "/contact?intent=sample" },
   },
 };
 
@@ -130,6 +130,17 @@ export default async function BlogPostPage({ params }: PostPageProps) {
             <Link href={pathPrompt.secondary.href}>{pathPrompt.secondary.label}</Link>
           </div>
         </aside>
+
+        <section className="post-section blog-buyer-questions" aria-label="B2B buyer questions answered by this article">
+          <h2>Five sourcing questions to answer before inquiry</h2>
+          <div className="buyer-question-grid">
+            <article><strong>Which channel fits?</strong><p>Use the article to connect the product format with gift, retail, e-commerce, recovery, distributor or private-label channels.</p></article>
+            <article><strong>Can I test stocked models?</strong><p>Move from the guide into stock-supported model comparison before committing to a larger order.</p></article>
+            <article><strong>Are samples supported?</strong><p>Request sample evaluation for comfort, function, packaging and market fit before bulk planning.</p></article>
+            <article><strong>Is MOQ flexible?</strong><p>Discuss MOQ by exact model, quantity, packaging, customization scope and destination market.</p></article>
+            <article><strong>Can I replenish or private label?</strong><p>Confirm repeat supply and logo, packaging or manual options after the selected model is approved.</p></article>
+          </div>
+        </section>
 
         {post.sections.map((section) => (
           <section className="post-section" key={section.heading}>

@@ -11,9 +11,9 @@ import { categories, products } from "@/lib/products";
 import { categoryFaqSchema, organizationSchema, websiteSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Massage Device Manufacturer | OEM & ODM Factory in China",
+  title: "Stocked Massage Device Manufacturer | Wholesale & Private Label | HUANTIVE",
   description:
-    "China massage device manufacturer supplying massage guns, neck and shoulder massagers, foot and leg recovery, massage pillows and targeted devices for OEM, ODM and wholesale programs in Europe and North America.",
+    "HUANTIVE supplies stocked massage devices for sample trials, flexible MOQ discussions, repeat wholesale replenishment and private-label programs for Europe and North America.",
   alternates: { canonical: "/" },
 };
 
@@ -38,6 +38,13 @@ const solutions = [
   { label: "Heated massage guns", href: "/products/category/massage-guns", image: "/products/11/image-1.jpg" },
   { label: "Compression leg recovery", href: "/products/category/leg-massagers", image: "/products/8/image-1.webp" },
   { label: "Full-back seat cushions", href: "/products/category/massage-pillows-cushions", image: "/products/19/image-1.jpg" },
+];
+const sourcingGoals = [
+  { title: "Test stocked models", text: "Start with stocked massage devices for sample evaluation and small wholesale testing before planning larger orders.", href: "/products/category/hot-selling", label: "stocked_testing" },
+  { title: "Build a private-label range", text: "Compare models that can support logo, packaging, manual and color discussions by selected product and order scope.", href: "/private-label", label: "private_label_range" },
+  { title: "Source for gift retail", text: "Shortlist compact products for gift channels where packaging, color, portability and sample checks matter.", href: "/products/category/hot-selling", label: "gift_retail" },
+  { title: "Plan sports recovery products", text: "Review massage guns, compression sleeves and recovery boots for retail, fitness and recovery channels.", href: "/products/category/leg-massagers", label: "sports_recovery" },
+  { title: "Replenish wholesale orders", text: "Use factory capacity and stocked model programs to plan repeat B2B supply after model details are confirmed.", href: "/wholesale", label: "wholesale_replenishment" },
 ];
 const coreSourcingPages = [
   { label: "Massage device manufacturer", href: "/products", note: "Browse all 22 OEM product platforms for B2B sourcing." },
@@ -67,10 +74,10 @@ const certificates = [
   { src: "https://sc04.alicdn.com/kf/A9e50d1089be84ae48a84e2aff59730c3H.jpg", alt: "FCC supplier declaration of conformity image" },
 ];
 const homeFaqs = [
-  { q: "Are you a manufacturer or a trading company?", a: "We are a manufacturer. Development, production and quality control run across three production bases with more than 34,000 m² of combined factory space." },
-  { q: "Do you accept OEM and private-label orders?", a: "Yes. Logo, color, material, function scope and packaging are customized against the selected model. Full ODM development is available with volume and tooling commitment." },
+  { q: "Are you a manufacturer or a trading company?", a:     "We are a manufacturer. Development, production and quality control run across three production bases with more than 34,000 m² of combined factory space, supporting stocked model trials and repeat wholesale replenishment after order details are confirmed." },
+  { q: "Do you accept OEM and private-label orders?", a:     "Yes. Logo, color, material, function scope and packaging are customized against the selected model. Private-label programs can start from stocked model sampling, while full ODM development requires volume and tooling commitment." },
   { q: "Which markets do you supply?", a: "We supply distributors, retail chains, private-label brands and e-commerce operators primarily across Europe and North America." },
-  { q: "How do I get specifications and MOQ?", a: "Send the product direction, estimated quantity and destination market. Model-specific specification, MOQ, compliance scope and lead time are issued with your quotation." },
+  { q: "How do I get specifications and MOQ?", a:     "Send the product direction, sample need, estimated quantity and destination market. We confirm the stocked model route, sample option, flexible MOQ scope, packaging and model-specific document status with your quotation." },
 ];
 
 export default function Home() {
@@ -88,12 +95,13 @@ export default function Home() {
         />
         <div className="shell tb-hero-inner">
           <div className="tb-hero-copy">
-            <p className="tb-tag">OEM &amp; ODM manufacturing</p>
-            <h1>Massage device manufacturer for OEM &amp; wholesale buyers</h1>
-            <p>Source massage guns, neck and shoulder massagers, foot and leg recovery devices, pillows and targeted massagers from a China factory serving private-label, retail and distribution programs.</p>
+            <p className="tb-tag">Stock-supported OEM &amp; wholesale manufacturing</p>
+            <h1>Stocked massage device manufacturer for sample trials and private-label buyers</h1>
+            <p>Source stocked massage guns, foot massagers, leg compression devices, neck massagers, eye massagers and massage cushions for sample evaluation, flexible MOQ discussions, repeat wholesale replenishment and private-label programs.</p>
+            <div className="hero-proof-points" aria-label="B2B buyer assurances"><span>Stocked models for testing</span><span>Samples supported</span><span>Flexible MOQ discussion</span><span>Repeat supply and private label</span></div>
             <div className="tb-hero-actions">
-              <TrackedLink className="button button-dark" href="/contact?intent=quotation" tracking={{ event: "quote_click", category: "home_hero", label: "factory_quote" }}>Request factory quote</TrackedLink>
-              <TrackedLink className="button button-outline" href="/contact?intent=sample" tracking={{ event: "quote_click", category: "home_hero", label: "sample_and_moq" }}>Ask sample &amp; MOQ</TrackedLink>
+              <TrackedLink className="button button-dark" href="/contact?intent=sample" tracking={{ event: "quote_click", category: "home_hero", label: "sample_stock_moq" }}>Request Sample &amp; MOQ</TrackedLink>
+              <TrackedLink className="button button-outline" href="/products" tracking={{ event: "buyer_path_click", category: "home_hero", label: "compare_stocked_categories" }}>Compare Stocked Categories</TrackedLink>
             </div>
           </div>
         </div>
@@ -102,9 +110,47 @@ export default function Home() {
       <section className="home-rfq-shortcut shell" aria-label="Fast quotation path">
         <div>
           <span>Fast RFQ route</span>
-          <strong>Send product direction, sample need, target quantity and market — get model fit, MOQ scope and packaging route.</strong>
+          <strong>Send product direction, sample need, target channel and market — get stocked model fit, flexible MOQ scope, packaging route and private-label options.</strong>
         </div>
         <TrackedLink className="button button-dark" href="/contact?intent=sample" tracking={{ event: "quote_click", category: "home_rfq_shortcut", label: "sample_moq" }}>Ask Sample &amp; MOQ</TrackedLink>
+      </section>
+
+      <section className="section shell sourcing-goal-section" aria-labelledby="sourcing-goals-title">
+        <div className="section-heading">
+          <div><p className="eyebrow">Choose by sourcing goal</p><h2 id="sourcing-goals-title">Match stocked products to your sales channel.</h2></div>
+          <p>Buyers can start from stock-supported samples, then move into flexible MOQ, repeat wholesale replenishment or private-label programs once the model is confirmed.</p>
+        </div>
+        <div className="sourcing-goal-grid">
+          {sourcingGoals.map((goal) => (
+            <TrackedLink className="sourcing-goal-card" href={goal.href} key={goal.title} tracking={{ event: "buyer_path_click", category: "home_sourcing_goal", label: goal.label }}>
+              <strong>{goal.title}</strong>
+              <span>{goal.text}</span>
+              <b>Explore path →</b>
+            </TrackedLink>
+          ))}
+        </div>
+      </section>
+
+      <section className="section section-muted stock-path-section">
+        <div className="shell">
+          <div className="section-heading">
+            <div><p className="eyebrow">Stock-supported sourcing path</p><h2>Start with samples, then plan wholesale or private label.</h2></div>
+            <p>Current color, packaging and quantity are confirmed before quotation; no page on the site should be read as a fixed inventory count or unconditional delivery promise.</p>
+          </div>
+          <ol className="step-list stock-step-list">
+            <li><span>01</span><strong>Choose a stocked product format</strong><p>Shortlist the product category and buyer channel that match your sales plan.</p></li>
+            <li><span>02</span><strong>Request sample trial and MOQ discussion</strong><p>Use samples to check comfort, function, packaging and market fit before bulk orders.</p></li>
+            <li><span>03</span><strong>Confirm color, packaging and market requirements</strong><p>Logo, manual, plug, document and carton needs are reviewed by selected model.</p></li>
+            <li><span>04</span><strong>Plan repeat supply or private label</strong><p>Factory capacity supports replenishment and private-label programs after the order scope is confirmed.</p></li>
+          </ol>
+          <div className="buyer-question-grid home-buyer-question-grid" aria-label="Five B2B sourcing questions">
+            <article><strong>Which sales channel fits?</strong><p>Choose products by retail, e-commerce, distributor, gift, recovery or private-label channel needs.</p></article>
+            <article><strong>Can I test stocked models?</strong><p>Start from stock-supported models for sample evaluation before planning larger wholesale orders.</p></article>
+            <article><strong>Are samples supported?</strong><p>Use samples to check comfort, function, packaging and market fit before bulk commitment.</p></article>
+            <article><strong>Is MOQ flexible?</strong><p>MOQ is discussed by exact model, quantity, packaging, customization scope and destination market.</p></article>
+            <article><strong>Can I replenish or private label?</strong><p>Factory capacity supports repeat supply and private-label programs after order scope is confirmed.</p></article>
+          </div>
+        </div>
       </section>
 
       <section className="featured-category-banner" aria-label="Featured product categories">

@@ -7,9 +7,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Massage Device Manufacturing | HUANTIVE Factory Capability",
+  title: "Massage Device Manufacturing | Samples, MOQ & OEM Supply",
   description:
-    "Review HUANTIVE massage device manufacturing capability: production bases, factory space, product development, OEM category coverage and B2B quotation support for global buyers.",
+    "Review HUANTIVE massage device manufacturing capability for stocked sample trials, flexible MOQ discussion, repeat wholesale supply and private-label support.",
   alternates: { canonical: "/manufacturing" },
 };
 
@@ -24,7 +24,7 @@ const capabilities = [
   { title: "Product development", copy: "Existing product platforms and ODM projects are reviewed against target market, channel, positioning and technical feasibility." },
   { title: "Assembly and production", copy: "Massage guns, neck and shoulder massagers, foot and leg devices, cushions and targeted massagers are produced through category-specific workflows." },
   { title: "OEM configuration", copy: "Logo, colour, finish, accessories, retail box, manual language and carton labels are confirmed by selected model and order scope." },
-  { title: "Quotation support", copy: "Buyers receive model-specific specifications, packaging data, MOQ, lead time and documentation scope with the quotation." },
+  { title: "Sample and MOQ support", copy: "Buyers can start with stock-supported samples, then confirm model-specific specifications, packaging data, flexible MOQ and documentation scope." },
 ];
 
 export default function ManufacturingPage() {
@@ -40,10 +40,10 @@ export default function ManufacturingPage() {
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><b>Manufacturing</b></nav>
           <p className="eyebrow">Manufacturing capability</p>
           <h1>Massage device factory capability for OEM buyers.</h1>
-          <p>{site.legalName} integrates product development, production, inspection and B2B delivery support for massage and recovery device programs.</p>
+          <p>{site.legalName} integrates product development, production, inspection and B2B delivery support for stocked sample trials, flexible MOQ discussions, repeat replenishment and private-label massage device programs.</p>
           <div className="button-row">
-            <Link className="button button-primary" href="/contact?intent=quotation">Request factory quote</Link>
-            <Link className="button button-secondary" href="/products">View product platforms</Link>
+            <Link className="button button-primary" href="/contact?intent=sample">Request Sample &amp; MOQ</Link>
+            <Link className="button button-secondary" href="/products">View stocked platforms</Link>
           </div>
         </div>
       </section>
@@ -93,10 +93,10 @@ export default function ManufacturingPage() {
       <section className="final-rfq editorial-rfq">
         <div className="shell rfq-layout">
           <div>
-            <p className="eyebrow eyebrow-light">Factory quotation</p>
-            <h2>Share your target product and market.</h2>
-            <p>Send product direction, estimated quantity, destination market and customization scope for model-specific quotation support.</p>
-            <div className="rfq-badges"><span>OEM & ODM</span><span>Private label</span><span>Wholesale supply</span></div>
+            <p className="eyebrow eyebrow-light">Sample and MOQ request</p>
+            <h2>Share your target product, channel and market.</h2>
+            <p>Send product direction, sample need, estimated quantity, destination market and customization scope for stocked model fit, flexible MOQ and private-label support.</p>
+            <div className="rfq-badges"><span>Stock-supported samples</span><span>Flexible MOQ</span><span>Private label</span><span>Wholesale replenishment</span></div>
           </div>
           <InquiryForm compact />
         </div>

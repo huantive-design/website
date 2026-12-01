@@ -140,6 +140,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const specificationFocus = product.specs
     ? `Model ${product.specs.model} is presented with model-specific electrical, dimensional and packing data for quotation review.`
     : "A quotation specialist can confirm the selected model, electrical data, dimensional data and packing route for your target market.";
+  const sampleCheckpoints: Record<string, string[]> = {
+    "massage-guns": ["Noise level and motor feel", "Battery and charging behavior", "Speed stability and attachment fit", "Grip comfort and retail packaging"],
+    "neck-shoulder-massagers": ["Wearing comfort and skin contact", "Heat feel and mode logic", "Power or charging route", "Fabric finish, packaging and manual language"],
+    "foot-massagers": ["Foot fit and coverage", "Heat comfort and air compression intensity", "Roller or kneading feel", "Appliance size, carton data and packaging protection"],
+    "leg-massagers": ["Size range and coverage", "Pressure modes and controller logic", "Material comfort and storage route", "Battery or adapter route and packaging"],
+    "massage-pillows-cushions": ["Body coverage and mounting method", "Heat option and power route", "Cushion or pillow firmness", "Retail box, fabric finish and carton data"],
+    "targeted-body-massagers": ["Contact area and comfort", "Mode logic, heat or vibration feel", "Charging route and timer behavior", "Packaging format and claim-safe wording"],
+    "hot-selling": ["Channel fit for your target buyer", "Sample comfort and function check", "Packaging and color route", "MOQ, replenishment and private-label scope"],
+  };
   const productH1 = product.specs?.model
     ? `${product.specs.model} ${product.name} for OEM & Wholesale`
     : product.slug === "hot-cold-massage-gun"
@@ -190,7 +199,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       ])) }} />
 
       <section className="product-hero section"><div className="shell product-hero-rfq-strip">
-        <div><span>Sample &amp; MOQ</span><strong>Sample trial orders supported</strong><small>MOQ is flexible and confirmed by model, quantity and customization scope.</small></div>
+        <div><span>Stock, sample &amp; MOQ</span><strong>Stock-supported sample trials available</strong><small>MOQ is flexible and confirmed by model, quantity, packaging and customization scope.</small></div>
         <TrackedLink className="button button-primary" href={`/contact?intent=sample&product=${product.slug}`} tracking={{ event: "quote_click", category: "product_hero_top", label: product.slug }}>Ask Sample &amp; MOQ</TrackedLink>
       </div><div className="shell product-hero-grid">
         <ProductGallery images={product.images} alts={product.imageAlts} productName={product.name} />
@@ -206,7 +215,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <dl className="quick-specs">
             {product.specs?.model ? <div><dt>Model</dt><dd>{product.specs.model}</dd></div> : null}
             <div><dt>Product category</dt><dd><Link href={`/products/category/${product.categorySlug}`}>{product.category}</Link></dd></div>
-            <div><dt>Sample &amp; MOQ</dt><dd>Sample trial orders supported; MOQ is negotiable by model and order scope</dd></div>
+            <div><dt>Stock / sample / MOQ</dt><dd>Stock-supported sample trials available; MOQ is negotiable by model, quantity and order scope</dd></div>
             <div><dt>Business model</dt><dd>OEM / ODM / private label</dd></div>
           </dl>
           <div className="button-row product-cta-row hero-cta-visible">
@@ -215,10 +224,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
           <p className="quote-promise">Send the model, target quantity and sample needs. We reply with a suitable sample route, negotiable MOQ range, packaging options and available compliance documents.</p>
           <div className="buyer-summary-card" aria-label="B2B sourcing summary">
-            <div><span>Best-fit buyers</span><strong>{product.applications.slice(0, 3).join(" / ")}</strong></div>
-            <div><span>Factory program</span><strong>OEM / ODM / private label</strong></div>
-            <div><span>Sample &amp; MOQ</span><strong>Sample trial orders + negotiable MOQ</strong></div>
-            <div><span>Document review</span><strong>By model and destination market</strong></div>
+             <div><span>Best-fit channels</span><strong>{product.applications.slice(0, 3).join(" / ")}</strong></div>
+             <div><span>Stocked trial route</span><strong>Sample first, then quote by model</strong></div>
+             <div><span>MOQ and replenishment</span><strong>Flexible MOQ + repeat supply planning</strong></div>
+             <div><span>Private label</span><strong>Logo, packaging and manuals by model</strong></div>
           </div>
         </div>
       </div></section>
@@ -294,6 +303,22 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="application-grid">{product.applications.map((item) => <article key={item}><strong>{item}</strong><p>{productApplicationCopy(product, item)}</p></article>)}</div>
       </section>
 
+      <section className="section section-muted"><div className="shell">
+        <div className="section-heading"><div><p className="eyebrow">Five buyer questions</p><h2>What this page confirms before inquiry.</h2></div><p>Use this block to decide whether the model fits your channel before requesting samples, flexible MOQ and private-label details.</p></div>
+        <div className="buyer-question-grid">
+          <article><strong>Which channel fits?</strong><p>{product.applications.slice(0, 3).join(", ")} are the primary channel references for this product format.</p></article>
+          <article><strong>Can I test stocked models?</strong><p>Stock-supported models can be used for sample evaluation; current color, package and quantity are confirmed before quotation.</p></article>
+          <article><strong>Are samples supported?</strong><p>Yes. Request sample route, sample cost policy and available configuration for the selected model.</p></article>
+          <article><strong>Is MOQ flexible?</strong><p>MOQ is discussed by model, target quantity, packaging, customization scope and destination market.</p></article>
+          <article><strong>Can this support replenishment and private label?</strong><p>Factory capacity supports repeat supply planning, and private-label options are reviewed by model and order scope.</p></article>
+        </div>
+      </div></section>
+
+      <section className="section shell">
+        <div className="section-heading"><div><p className="eyebrow">Sample checklist</p><h2>What buyers should test before bulk orders.</h2></div><p>These checks turn product interest into a clearer sample request without adding unconfirmed claims to the page.</p></div>
+        <div className="due-grid">{(sampleCheckpoints[product.categorySlug] ?? sampleCheckpoints["hot-selling"]).map((item) => <div key={item}><span>✓</span>{item}</div>)}</div>
+      </section>
+
       <section className="section shell">
         <div className="section-heading"><div><p className="eyebrow">Buyer FAQ</p><h2>{product.name} OEM sourcing questions.</h2></div><p>Answers focus on model-specific quotation details and the factory sourcing workflow.</p></div>
         <div className="faq-list">
@@ -307,8 +332,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </div></section>
 
       <section className="section shell">
-        <div className="section-heading"><div><p className="eyebrow">Buyer due diligence</p><h2>Information supplied with your quotation.</h2></div><p>Designed for importers, distributors, retail buyers and private-label teams comparing factory partners.</p></div>
-        <div className="due-grid">{["Selected-model technical specification", "Applicable test and conformity documentation", "Packaging, carton and loading data", "MOQ, sample policy and lead time", "Warranty and quality-control scope", "Branding and market configuration options"].map((item) => <div key={item}><span>✓</span>{item}</div>)}</div>
+        <div className="section-heading"><div><p className="eyebrow">Buyer due diligence</p><h2>Information supplied with your quotation.</h2></div><p>Designed for importers, distributors, retail buyers and private-label teams comparing stock-supported models, samples, MOQ and replenishment risk.</p></div>
+        <div className="due-grid">{["Selected-model technical specification", "Stock-supported sample route", "Packaging, carton and loading data", "Flexible MOQ discussion and trial-order route", "Repeat replenishment and quality-control scope", "Branding and private-label configuration options"].map((item) => <div key={item}><span>✓</span>{item}</div>)}</div>
         <p className="compliance-notice">Certificates and test reports apply only to the companies, models, samples, materials, standards and dates identified in each document. Applicability and current validity are confirmed for every order and destination market.</p>
       </section>
 

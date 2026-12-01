@@ -72,9 +72,9 @@ export const categories: Category[] = [
     primaryKeyword: "massage gun manufacturer",
     secondaryKeywords: ["percussion massage gun supplier", "fascia gun OEM factory", "private label massage gun"],
     metaTitle:
-      "Massage Gun Manufacturer in China | OEM & Wholesale | HUANTIVE",
+      "Stocked Massage Gun Manufacturer | Wholesale & Private Label | HUANTIVE",
     metaDescription:
-      "Source mini, deep tissue, and hot & cold massage guns directly from a China manufacturer. Explore OEM options, private label packaging, and factory quotations.",
+      "Source stocked massage guns for samples, flexible MOQ discussions, wholesale replenishment and private-label programs. Compare mini, deep tissue and thermal models.",
     heading: "Massage Gun Manufacturer for OEM & Wholesale Buyers",
     intro:
       "HUANTIVE manufactures four massage gun platforms for private-label brands, distributors and wholesale buyers: HT-HN049 mini hot/cold format, HT-HN026 full-size deep tissue model, a hot-cold feature platform and HT-HN062 cooling-positioned model. Compare battery, speed logic, carton data, accessory scope and packaging route before requesting samples.",
@@ -87,12 +87,12 @@ export const categories: Category[] = [
     primaryKeyword: "neck and shoulder massager manufacturer",
     secondaryKeywords: ["shiatsu neck massager supplier", "wearable neck massager factory", "OEM neck massager China"],
     metaTitle:
-      "Neck & Shoulder Massagers Manufacturer | OEM & Wholesale | HUANTIVE",
+      "Stocked Neck Massager Manufacturer | Wholesale & Private Label | HUANTIVE",
     metaDescription:
-      "Source neck & shoulder massagers from HUANTIVE. Explore OEM branding, specifications, packaging options, MOQ, lead time and model-specific documentation. Request a factory quote.",
-    heading: "Neck and shoulder massager manufacturing",
+      "Source stocked neck and shoulder massagers for samples, flexible MOQ, wholesale replenishment and private-label programs. Compare wearable and wrap-style models.",
+    heading: "Stocked neck and shoulder massagers for wholesale buyers",
     intro:
-      "Wearable and wrap-style neck platforms for retail, gifting and e-commerce ranges. Available with kneading mechanisms, optional heat and a choice of power configurations.",
+      "Wearable and wrap-style neck platforms for retail, gifting and e-commerce ranges. Stock-supported models can be sampled first, with MOQ, packaging and private-label scope confirmed by selected model.",
     buyerNote: "Six neck and shoulder platforms across wearable, wrap and structured formats.",
     image: "/images/neck-massager-home-reading-hero.jpg",
   },
@@ -102,12 +102,12 @@ export const categories: Category[] = [
     primaryKeyword: "foot massager manufacturer",
     secondaryKeywords: ["shiatsu foot massager supplier", "foot and calf massager factory", "OEM foot massage machine"],
     metaTitle:
-      "Foot Massagers Manufacturer | OEM & Wholesale | HUANTIVE",
+      "Stocked Foot Massager Manufacturer | Wholesale & Private Label | HUANTIVE",
     metaDescription:
-      "Source foot massagers from HUANTIVE. Explore OEM branding, specifications, packaging options, MOQ, lead time and model-specific documentation. Request a factory quote.",
-    heading: "Foot massager manufacturing",
+      "Source stocked foot massagers for samples, flexible MOQ, wholesale replenishment and private-label programs. Compare foot-only and foot-calf models.",
+    heading: "Stocked foot massagers for home wellness retail",
     intro:
-      "Enclosed dual-foot and foot-plus-calf platforms for premium home-wellness ranges. Roller layout, heat function and voltage configuration are model specific.",
+      "Enclosed dual-foot and foot-plus-calf platforms for premium home-wellness ranges. Buyers can start with samples from stock-supported models, then confirm MOQ, carton data, packaging and private-label scope by model.",
     buyerNote: "Two enclosed foot platforms covering feet only and feet with lower calves.",
     image: "/products/9/image-1.png",
   },
@@ -117,12 +117,12 @@ export const categories: Category[] = [
     primaryKeyword: "leg massager manufacturer",
     secondaryKeywords: ["air compression leg massager supplier", "compression boots manufacturer", "OEM leg massager factory"],
     metaTitle:
-      "Leg Massagers Manufacturer | OEM & Wholesale | HUANTIVE",
+      "Stocked Leg Massager Manufacturer | Recovery Wholesale | HUANTIVE",
     metaDescription:
-      "Source leg massagers from HUANTIVE. Explore OEM branding, specifications, packaging options, MOQ, lead time and model-specific documentation. Request a factory quote.",
-    heading: "Compression leg massager manufacturing",
+      "Source stocked leg compression massagers for samples, flexible MOQ, recovery retail, wholesale replenishment and private-label programs.",
+    heading: "Stocked compression leg massagers for recovery channels",
     intro:
-      "Pneumatic compression platforms from calf sleeves to full lower-leg boots. Specified by chamber count, pressure range and controller type to suit your program.",
+      "Pneumatic compression platforms from calf sleeves to full lower-leg boots. Stock-supported models help recovery retailers and distributors compare coverage, controller route, sample checks and replenishment planning before quotation.",
     buyerNote: "Two compression platforms for calf-only and full lower-leg recovery.",
     image: "/products/8/image-1.webp",
   },
@@ -132,12 +132,12 @@ export const categories: Category[] = [
     primaryKeyword: "massage pillow manufacturer",
     secondaryKeywords: ["shiatsu massage pillow supplier", "massage seat cushion manufacturer", "back massage cushion OEM"],
     metaTitle:
-      "Massage Pillows & Cushions Manufacturer | OEM & Wholesale | HUANTIVE",
+      "Stocked Massage Pillow & Cushion Manufacturer | Wholesale | HUANTIVE",
     metaDescription:
-      "Source massage pillows & cushions from HUANTIVE. Explore OEM branding, specifications, packaging options, MOQ, lead time and model-specific documentation. Request a factory quote.",
-    heading: "Massage pillow and seat cushion manufacturing",
+      "Source stocked massage pillows and cushions for samples, flexible MOQ, home comfort retail, wholesale replenishment and private-label programs.",
+    heading: "Stocked massage pillows and cushions for retail ranges",
     intro:
-      "Compact kneading pillows and chair-mounted full-back cushions. Node layout, heat option and control method are defined by the selected model.",
+      "Compact kneading pillows and chair-mounted full-back cushions for home comfort, gift and office wellness ranges. Buyers can sample stock-supported models before confirming MOQ, packaging and private-label scope.",
     buyerNote: "Three platforms covering compact pillows and full-back seat cushions.",
     image: "/products/16/image-1.jpg",
   },
@@ -147,12 +147,12 @@ export const categories: Category[] = [
     primaryKeyword: "targeted body massager manufacturer",
     secondaryKeywords: ["hand massager supplier", "lumbar massage belt manufacturer", "facial massager OEM factory"],
     metaTitle:
-      "Targeted Body Massagers Manufacturer | OEM & Wholesale | HUANTIVE",
+      "Stocked Targeted Body Massagers | Wholesale & Private Label | HUANTIVE",
     metaDescription:
-      "Source targeted body massagers from HUANTIVE. Explore OEM branding, specifications, packaging options, MOQ, lead time and model-specific documentation. Request a factory quote.",
-    heading: "Targeted body massager manufacturing",
+      "Source stocked hand, lumbar, ankle and facial massagers for samples, flexible MOQ, wholesale replenishment and private-label programs.",
+    heading: "Stocked targeted body massagers for focused retail programs",
     intro:
-      "Focused-area devices for hands, lower back, ankles and facial care. Available with heat, EMS and vibration configurations to suit your range.",
+      "Focused-area devices for hands, lower back, ankles and facial care. Stock-supported formats help buyers test channel fit, sample comfort, packaging route and private-label scope before bulk planning.",
     buyerNote: "Five targeted platforms across hand, lumbar, ankle and facial formats.",
     image: "/products/21/image-1.jpg",
   },
@@ -162,13 +162,13 @@ export const categories: Category[] = [
     primaryKeyword: "hot selling massage devices",
     secondaryKeywords: ["popular massage device supplier", "hot selling massager OEM", "wholesale wellness devices"],
     metaTitle:
-      "Hot Selling Massage Devices | OEM Wholesale Products | HUANTIVE",
+      "Stocked Hot Selling Massage Devices | Sample & Wholesale | HUANTIVE",
     metaDescription:
-      "Explore HUANTIVE hot selling massage and wellness devices for OEM, wholesale and private-label buyers. Compare real product specifications, images, packaging data and quotation scope.",
-    heading: "Hot selling massage and wellness devices",
+      "Explore stocked hot selling massage devices for samples, flexible MOQ discussions, wholesale replenishment and private-label buyer programs.",
+    heading: "Stocked hot selling massage and wellness devices",
     intro:
-      "A selected range of hot selling massage and wellness devices supplied with real product images and model-level specification data from the current product sheet. Missing values are marked as pending instead of being assumed.",
-    buyerNote: "Popular models with real images, specifications and quotation-ready product pages.",
+      "A selected range of hot selling massage and wellness devices supplied with real product images and model-level specification data. Buyers can start with sample trials, then confirm MOQ, packaging, replenishment and private-label scope by model.",
+    buyerNote: "Popular stocked models with real images, specifications, sample route and quotation-ready product pages.",
     image: "/products/hot-selling/1/image-1.png",
   },
 ];

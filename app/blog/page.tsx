@@ -5,9 +5,9 @@ import { blogPosts, type BlogIntentGroup, type BlogPost } from "@/lib/blog";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Massage Device OEM Sourcing Guides | MOQ, Factory & Wholesale",
+  title: "Massage Device Sourcing Guides | Samples, MOQ & Private Label",
   description:
-    "Practical massage device OEM sourcing guides for importers and distributors comparing factories, MOQ, private-label options, samples, packaging, compliance and lead time.",
+    "Practical massage device sourcing guides for importers and distributors comparing stocked models, sample routes, flexible MOQ, private-label options, packaging and compliance.",
   alternates: { canonical: "/blog" },
 };
 
@@ -45,11 +45,11 @@ export default function BlogIndexPage() {
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Blog</span></nav>
           <h1>Massage device OEM sourcing guides for importers</h1>
           <p className="blog-lede">
-            Compare massage device factories, sample routes, flexible MOQ scope, private-label packaging, compliance documents and lead time before sending a quotation request.
+            Compare stocked massage device models, sales-channel fit, sample routes, flexible MOQ scope, private-label packaging, compliance documents and replenishment planning before sending an RFQ.
           </p>
           <div className="blog-head-actions">
-            <Link className="button button-primary" href="/contact?intent=quotation">Request OEM quotation</Link>
-            <Link className="button button-secondary" href="/products">Compare product platforms</Link>
+            <Link className="button button-primary" href="/contact?intent=sample">Request Sample &amp; MOQ</Link>
+            <Link className="button button-secondary" href="/products">Compare stocked products</Link>
           </div>
         </div>
       </section>
