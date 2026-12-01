@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { TrackedContactLink } from "@/components/TrackedContactLink";
 import { TrackedLink } from "@/components/TrackedLink";
 import { categories } from "@/lib/products";
@@ -73,6 +74,7 @@ export function Header() {
           </nav>
 
           <div className="header-actions">
+            <LanguageSwitcher />
             <TrackedLink className="header-quote" href="/contact?intent=quotation" tracking={{ event: "quote_click", category: "header", label: "request_quote" }}>Request a Quote</TrackedLink>
             <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="main-navigation">
               <span /> <span />
