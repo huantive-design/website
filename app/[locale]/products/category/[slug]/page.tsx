@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ProductCard } from "@/components/ProductCard";
 import { isLocale, q, t, type Locale } from "@/lib/i18n";
 import { categories, getCategory, productsByCategory } from "@/lib/products";
 
@@ -43,8 +44,8 @@ export default async function LocalizedCategoryPage({ params }: PageProps) {
       </section>
       <section className="section shell">
         <div className="section-heading"><div><p className="eyebrow">{items.length} product platforms</p><h2>{copy.channelFit}</h2></div><p>{copy.stockCopy}</p></div>
-        <div className="localized-product-list">
-          {items.map((product) => <article className="localized-product-row" key={product.slug}><div><strong>{product.name}</strong><p>{product.summary}</p></div><Link href={`/${locale}/products/${product.slug}`}>{copy.viewDetails} →</Link></article>)}
+        <div className="product-grid">
+          {items.map((product, index) => <ProductCard key={product.slug} product={product} index={index} productHrefPrefix={`/${locale}/products`} />)}
         </div>
       </section>
       <section className="section section-muted"><div className="shell"><div className="section-heading"><div><p className="eyebrow">{copy.stockRoute}</p><h2>{copy.fiveTitle}</h2></div><p>{copy.fiveIntro}</p></div><div className="buyer-question-grid category-buyer-question-grid">{q(locale).map((item) => <article key={item.title}><strong>{item.title}</strong><p>{item.body}</p></article>)}</div></div></section>

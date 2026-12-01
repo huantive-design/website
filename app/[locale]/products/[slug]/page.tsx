@@ -51,6 +51,23 @@ export default async function LocalizedProductPage({ params }: PageProps) {
           <div className="tag-list">{product.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         </div>
       </section>
+      <section className="section shell">
+        <div className="section-heading"><div><p className="eyebrow">{copy.productInfo}</p><h2>{product.name}</h2></div><p>{product.buyerSummary ?? product.summary}</p></div>
+        <div className="scope-grid">
+          {product.features.map((feature) => <article key={feature}><strong>{feature}</strong><p>{copy.stockCopy}</p></article>)}
+        </div>
+      </section>
+      <section className="section section-muted">
+        <div className="shell">
+          <div className="section-heading"><div><p className="eyebrow">{copy.channelFit}</p><h2>{copy.relatedProducts}</h2></div><p>{copy.fiveIntro}</p></div>
+          <div className="application-grid">{product.applications.map((application) => <article key={application}><strong>{application}</strong><p>{copy.a1}</p></article>)}</div>
+        </div>
+      </section>
+      <section className="section shell">
+        <div className="section-heading"><div><p className="eyebrow">Private Label</p><h2>{copy.stockRoute}</h2></div><p>{copy.ctaCopy}</p></div>
+        <div className="scope-grid">{product.customization.map((item) => <article key={item}><strong>{item}</strong><p>{copy.stockCopy}</p></article>)}</div>
+      </section>
+      {product.procurementNotes?.length ? <section className="section section-muted"><div className="shell"><div className="section-heading"><div><p className="eyebrow">RFQ</p><h2>{copy.requestSample}</h2></div><p>{copy.ctaCopy}</p></div><div className="scope-grid">{product.procurementNotes.map((note) => <article key={note}><strong>{copy.requestSample}</strong><p>{note}</p></article>)}</div></div></section> : null}
       <section className="section section-muted"><div className="shell"><div className="section-heading"><div><p className="eyebrow">{copy.stockRoute}</p><h2>{copy.fiveTitle}</h2></div><p>{copy.fiveIntro}</p></div><div className="buyer-question-grid">{q(locale).map((item) => <article key={item.title}><strong>{item.title}</strong><p>{item.body}</p></article>)}</div></div></section>
       <section className="final-rfq editorial-rfq"><div className="shell rfq-layout"><div><p className="eyebrow eyebrow-light">{copy.requestSample}</p><h2>{product.name}</h2><p>{copy.ctaCopy}</p></div><Link className="button button-primary" href={`/contact?intent=sample&product=${product.slug}`}>{copy.requestSample}</Link></div></section>
     </>

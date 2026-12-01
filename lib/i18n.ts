@@ -19,6 +19,13 @@ export function localizedPath(pathname: string, locale: Locale) {
   return `/${locale}${suffix}`;
 }
 
+export function defaultPath(pathname: string) {
+  const clean = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  const parts = clean.split("/").filter(Boolean);
+  if (parts.length && isLocale(parts[0])) parts.shift();
+  return parts.length ? `/${parts.join("/")}` : "/";
+}
+
 export const t = {
   de: {
     lang: "de",

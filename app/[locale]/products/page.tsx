@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProductCard } from "@/components/ProductCard";
 import { isLocale, q, t, type Locale } from "@/lib/i18n";
 import { categories, products } from "@/lib/products";
 
@@ -43,13 +44,8 @@ export default async function LocalizedProductsPage({ params }: PageProps) {
       <section className="section section-muted">
         <div className="shell">
           <div className="section-heading"><div><p className="eyebrow">{copy.productInfo}</p><h2>{copy.relatedProducts}</h2></div><p>{copy.fiveIntro}</p></div>
-          <div className="localized-product-list">
-            {products.map((product) => (
-              <article className="localized-product-row" key={product.slug}>
-                <div><strong>{product.name}</strong><p>{product.summary}</p></div>
-                <Link href={`/${locale}/products/${product.slug}`}>{copy.viewDetails} →</Link>
-              </article>
-            ))}
+          <div className="product-grid">
+            {products.map((product, index) => <ProductCard key={product.slug} product={product} index={index} productHrefPrefix={`/${locale}/products`} />)}
           </div>
         </div>
       </section>

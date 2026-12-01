@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { localeNames, locales, localizedPath } from "@/lib/i18n";
+import { defaultPath, localeNames, locales, localizedPath } from "@/lib/i18n";
 
 export function LanguageSwitcher() {
   const pathname = usePathname() || "/";
@@ -13,6 +13,10 @@ export function LanguageSwitcher() {
         Language <span aria-hidden="true">⌄</span>
       </button>
       <div className="language-menu" role="menu" aria-label="Language options">
+        <Link href={defaultPath(pathname)} role="menuitem">
+          <span>EN</span>
+          <strong>English</strong>
+        </Link>
         {locales.map((locale) => (
           <Link key={locale} href={localizedPath(pathname, locale)} role="menuitem">
             <span>{locale.toUpperCase()}</span>
