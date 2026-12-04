@@ -37,9 +37,18 @@ export function InquiryForm({
     setState("sending");
     setMessage("");
     const form = event.currentTarget;
+    const formData = new FormData(form);
+    const email = String(formData.get("email") || "").trim();
+    const phone = String(formData.get("phone") || "").trim();
+
+    if (!email && !phone) {
+      setState("error");
+      setMessage("Please enter either your business email or WhatsApp number.");
+      return;
+    }
 
     try {
-      const response = await fetch("/api/inquiry", { method: "POST", body: new FormData(form) });
+      const response = await fetch("/api/inquiry", { method: "POST", body: formData });
       const data = await response.json().catch(() => ({}));
       if (response.ok) {
         const submitted = new FormData(form);
@@ -63,25 +72,19 @@ export function InquiryForm({
   return (
     <form className={compact ? "rfq-form compact" : "rfq-form"} onSubmit={submit} onFocus={markFormStart}>
       <div className="field-grid simplified-field-grid">
-        <label>Name<input name="name" required autoComplete="name" /></label>
-        <label>Business email<input name="email" type="email" required autoComplete="email" /></label>
-        <label>Company<input name="company" autoComplete="organization" placeholder="Optional" /></label>
-        <label>Phone / WhatsApp<input name="phone" autoComplete="tel" placeholder="Optional" /></label>
+        <label>Business email<input name="email" type="email" autoComplete="email" placeholder="name@company.com" /></label>
+        <label>WhatsApp<input name="phone" autoComplete="tel" placeholder="+86 178 1556 3471" /></label>
       </div>
       <input type="hidden" name="intent" value={defaultIntent || "quotation"} />
       <input type="hidden" name="product" value={defaultProduct} />
       <input type="hidden" name="sourceUrl" value={sourceUrl} />
-      <label>Purchase route<select name="purchaseRoute" defaultValue=""><option value="">Select if known</option><option value="Stock sample trial">Stock sample trial</option><option value="Low MOQ first order">Low MOQ first order</option><option value="Wholesale replenishment">Wholesale replenishment</option><option value="Private label customization">Private label customization</option><option value="Deep OEM / ODM development">Deep OEM / ODM development</option></select></label>
-      <label>Sample / MOQ need<select name="moqNeed" defaultValue=""><option value="">Select if known</option><option value="Sample trial order">Sample trial order</option><option value="Flexible MOQ discussion">Flexible MOQ discussion</option><option value="Small wholesale order">Small wholesale order</option><option value="Bulk or private-label planning">Bulk or private-label planning</option></select></label>
-      <label>Estimated quantity<input name="quantity" placeholder="e.g. sample first, 100 pcs, 500 pcs" /></label>
-      <label>Target market<input name="market" placeholder="US, UK, EU or other" /></label>
-      <label>Message<textarea name="message" rows={compact ? 3 : 4} defaultValue={defaultMessage} placeholder="Which product are you interested in? Quantity or customization can be added if available." /></label>
-      <label>Requirement file<input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" /></label>
+      <label>Company name<input name="company" required autoComplete="organization" placeholder="Your company name" /></label>
+      <label>Purchase requirement<textarea name="message" rows={compact ? 4 : 5} required defaultValue={defaultMessage} placeholder="Tell us the product, quantity, sample or customization need, and target market if available." /></label>
       <input className="honeypot" name="website" tabIndex={-1} autoComplete="off" />
       <button className="button button-primary" disabled={state === "sending"}>
-        {state === "sending" ? "Sending..." : "Ask Sample & MOQ"}
+        {state === "sending" ? "Sending..." : "Send Inquiry"}
       </button>
-      <p className="rfq-microcopy">No account is required. A product model, sample need, target quantity or destination market is enough for the first quotation reply.</p>
+      <p className="rfq-microcopy">Leave either your business email or WhatsApp number. A short purchase requirement is enough for the first reply.</p>
       {state === "success" && (
         <p className="form-status success">
           Thank you. Your inquiry has been sent to our sales team — we reply within 24 hours on business days.
