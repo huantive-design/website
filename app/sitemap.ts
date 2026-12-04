@@ -27,6 +27,9 @@ const priorityBlogSlugs = new Set([
   "foot-and-calf-massager-vs-foot-only-models",
   "massage-pillow-vs-full-back-massage-cushion",
   "calf-compression-sleeves-vs-recovery-boots",
+  "massage-gun-quality-control-inspection-checklist",
+  "custom-massage-gun-oem-sample-approval",
+  "massage-gun-wholesale-trial-replenishment",
 ]);
 
 const priorityProductSlugs = new Set([
