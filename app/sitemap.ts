@@ -52,6 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: "/private-label", priority: 0.88, changeFrequency: "monthly" as const },
     { route: "/oem-odm", priority: 0.86, changeFrequency: "monthly" as const },
     { route: "/wholesale", priority: 0.84, changeFrequency: "monthly" as const },
+    { route: "/low-moq-massage-devices", priority: 0.86, changeFrequency: "monthly" as const },
     { route: "/compliance", priority: 0.8, changeFrequency: "monthly" as const },
     { route: "/manufacturing", priority: 0.78, changeFrequency: "monthly" as const },
     { route: "/quality", priority: 0.78, changeFrequency: "monthly" as const },

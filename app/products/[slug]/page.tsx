@@ -215,8 +215,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <dl className="quick-specs">
             {product.specs?.model ? <div><dt>Model</dt><dd>{product.specs.model}</dd></div> : null}
             <div><dt>Product category</dt><dd><Link href={`/products/category/${product.categorySlug}`}>{product.category}</Link></dd></div>
-            <div><dt>Stock / sample / MOQ</dt><dd>Stock-supported sample trials available; MOQ is negotiable by model, quantity and order scope</dd></div>
-            <div><dt>Business model</dt><dd>OEM / ODM / private label</dd></div>
+            <div><dt>Stock type</dt><dd>Stock-supported models can be requested for sample trial before bulk commitment</dd></div>
+            <div><dt>Custom type</dt><dd>Logo, packaging, manual, color and ODM scope are confirmed by model and order plan</dd></div>
+            <div><dt>MOQ route</dt><dd>Request exact MOQ by model; first-order and low-MOQ feasibility are reviewed before quotation</dd></div>
+            <div><dt>Business model</dt><dd>OEM / ODM / private label / wholesale replenishment</dd></div>
           </dl>
           <div className="button-row product-cta-row hero-cta-visible">
             <TrackedLink className="button button-primary" href={`/contact?intent=sample&product=${product.slug}`} tracking={{ event: "quote_click", category: "product_hero", label: `${product.slug}:sample` }}>Ask Sample &amp; MOQ</TrackedLink>
@@ -225,9 +227,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <p className="quote-promise">Send the model, target quantity and sample needs. We reply with a suitable sample route, negotiable MOQ range, packaging options and available compliance documents.</p>
           <div className="buyer-summary-card" aria-label="B2B sourcing summary">
              <div><span>Best-fit channels</span><strong>{product.applications.slice(0, 3).join(" / ")}</strong></div>
-             <div><span>Stocked trial route</span><strong>Sample first, then quote by model</strong></div>
-             <div><span>MOQ and replenishment</span><strong>Flexible MOQ + repeat supply planning</strong></div>
-             <div><span>Private label</span><strong>Logo, packaging and manuals by model</strong></div>
+<div><span>Stock type path</span><strong>Sample first, then quote exact MOQ by model</strong></div>
+              <div><span>Custom type path</span><strong>Logo, packaging, manual, color and ODM scope</strong></div>
+              <div><span>Wholesale path</span><strong>Low-MOQ feasibility + repeat supply planning</strong></div>
           </div>
         </div>
       </div></section>
@@ -340,14 +342,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <section className="section section-muted"><div className="shell">
         <div className="section-heading"><div><p className="eyebrow">RFQ checklist</p><h2>Send the details buyers usually compare.</h2></div><p>Including these items helps us answer with a model-specific quotation instead of a generic catalogue reply.</p></div>
         <div className="scope-grid">
-          <article><strong>Product, sample and MOQ</strong><p>Target model, estimated quantity, sample requirement, customization scope and expected launch window.</p></article>
-          <article><strong>Market and compliance</strong><p>Destination country, voltage or plug needs, document requirements and retailer onboarding checks.</p></article>
-          <article><strong>Branding scope</strong><p>Logo, colour, manual language, packaging artwork, accessory set and any private-label changes.</p></article>
+          <article><strong>Stock-type request</strong><p>Target model, sample requirement, estimated first-order quantity and destination market.</p></article>
+          <article><strong>Custom-type request</strong><p>Logo, colour, manual language, packaging artwork, accessory set, ODM changes and retailer requirements.</p></article>
+          <article><strong>MOQ and replenishment</strong><p>Tell us whether you need sample trial, low-MOQ first order, wholesale replenishment or private-label rollout.</p></article>
         </div>
         <div className="product-seo-links" aria-label="Product sourcing links">
           <Link href={`/products/category/${product.categorySlug}`}>Compare OEM models</Link>
           {sourcingGuides.slice(0, 2).map((guide) => <Link key={guide.slug} href={`/blog/${guide.slug}`}>{guide.title}</Link>)}
           <Link href="/oem-odm">Review OEM / ODM process</Link>
+          <Link href="/low-moq-massage-devices">Low MOQ first order path</Link>
           <Link href={`/contact?intent=sample&product=${product.slug}`}>Ask sample &amp; MOQ</Link>
         </div>
       </div></section>
@@ -387,7 +390,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       <section className="section final-rfq"><div className="shell rfq-layout">
         <div><p className="eyebrow eyebrow-light">Factory quote</p><h2>Ask for sample trial, MOQ and OEM options.</h2><p>Tell us the product, target quantity and sample needs. We will reply with the available specification, sample route, negotiable MOQ scope, packaging options and applicable compliance documents.</p></div>
-        <InquiryForm compact defaultProduct={product.name} defaultIntent="sample" defaultMessage={`Please send the sample trial option, negotiable MOQ scope, lead time, packaging options and applicable compliance documents for ${product.name}.`} />
+        <InquiryForm compact defaultProduct={product.name} defaultIntent="sample" defaultMessage={`Please send the stock sample route, low-MOQ first order feasibility, custom logo/packaging options, lead time and applicable compliance documents for ${product.name}.`} />
       </div></section>
     </>
   );

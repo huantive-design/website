@@ -44,13 +44,14 @@ export default function WholesalePage() {
           <p>HUANTIVE supplies distributors, retail chains and e-commerce operators with massage and recovery device platforms for repeatable wholesale and private-label programs.</p>
           <div className="button-row">
             <Link className="button button-primary" href="/contact?intent=wholesale">Request wholesale quote</Link>
+            <Link className="button button-secondary" href="/low-moq-massage-devices">Low MOQ first order</Link>
             <Link className="button button-secondary" href="/products">View all products</Link>
           </div>
         </div>
       </section>
 
       <section className="section shell">
-        <div className="section-heading"><div><p className="eyebrow">Distributor checks</p><h2>Wholesale sourcing depends on more than unit price.</h2></div><p>Use these checks to compare commercial readiness, logistics cost and repeat-order reliability.</p></div>
+         <div className="section-heading"><div><p className="eyebrow">Distributor checks</p><h2>Wholesale sourcing depends on more than unit price.</h2></div><p>Use these checks to compare commercial readiness, logistics cost and repeat-order reliability. If you are starting with a smaller first order, review the <a href="/low-moq-massage-devices">low MOQ massage device path</a> before sending the RFQ.</p></div>
         <div className="scope-grid">{distributorChecks.map((item) => <article key={item.title}><strong>{item.title}</strong><p>{item.copy}</p></article>)}</div>
       </section>
 

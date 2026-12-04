@@ -71,7 +71,9 @@ export function InquiryForm({
       <input type="hidden" name="intent" value={defaultIntent || "quotation"} />
       <input type="hidden" name="product" value={defaultProduct} />
       <input type="hidden" name="sourceUrl" value={sourceUrl} />
+      <label>Purchase route<select name="purchaseRoute" defaultValue=""><option value="">Select if known</option><option value="Stock sample trial">Stock sample trial</option><option value="Low MOQ first order">Low MOQ first order</option><option value="Wholesale replenishment">Wholesale replenishment</option><option value="Private label customization">Private label customization</option><option value="Deep OEM / ODM development">Deep OEM / ODM development</option></select></label>
       <label>Sample / MOQ need<select name="moqNeed" defaultValue=""><option value="">Select if known</option><option value="Sample trial order">Sample trial order</option><option value="Flexible MOQ discussion">Flexible MOQ discussion</option><option value="Small wholesale order">Small wholesale order</option><option value="Bulk or private-label planning">Bulk or private-label planning</option></select></label>
+      <label>Estimated quantity<input name="quantity" placeholder="e.g. sample first, 100 pcs, 500 pcs" /></label>
       <label>Target market<input name="market" placeholder="US, UK, EU or other" /></label>
       <label>Message<textarea name="message" rows={compact ? 3 : 4} defaultValue={defaultMessage} placeholder="Which product are you interested in? Quantity or customization can be added if available." /></label>
       <label>Requirement file<input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" /></label>
