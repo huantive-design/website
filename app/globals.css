@@ -1850,3 +1850,18 @@ a:focus-visible{
     display:none;
   }
 }
+@media(max-width:640px){
+  .post-table-wrap{
+    overflow-x:visible;
+  }
+  .post-table-wrap table{
+    min-width:0!important;
+    width:100%!important;
+  }
+  .post-table-wrap th,
+  .post-table-wrap td{
+    padding:10px 8px;
+    font-size:13px;
+    line-height:1.45;
+  }
+}
