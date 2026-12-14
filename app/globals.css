@@ -1834,12 +1834,19 @@ a:focus-visible{
 }
 
 
-/* Blog readability fix: keep the mobile WhatsApp float away from article intro text. */
+/* Blog readability fix: keep mobile article text unobstructed. */
+.post-table-wrap table{
+  width:100%;
+  max-width:100%;
+  table-layout:fixed;
+}
+.post-table-wrap th,
+.post-table-wrap td{
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
 @media(max-width:980px){
-  .wa-float{
-    top:auto;
-    right:8px;
-    bottom:calc(92px + env(safe-area-inset-bottom));
-    transform:none;
+  body:has(article) .wa-float{
+    display:none;
   }
 }
