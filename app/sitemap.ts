@@ -30,6 +30,8 @@ const priorityBlogSlugs = new Set([
   "massage-gun-quality-control-inspection-checklist",
   "custom-massage-gun-oem-sample-approval",
   "massage-gun-wholesale-trial-replenishment",
+  "reddit-massage-gun-recovery-questions-buyers-track",
+  "hot-cold-massage-gun-reddit-feature-questions",
 ]);
 
 const priorityProductSlugs = new Set([

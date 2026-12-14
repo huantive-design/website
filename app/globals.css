@@ -1832,3 +1832,14 @@ a:focus-visible{
 .final-rfq .rfq-form a{
   color:var(--blue)!important;
 }
+
+
+/* Blog readability fix: keep the mobile WhatsApp float away from article intro text. */
+@media(max-width:980px){
+  .wa-float{
+    top:auto;
+    right:8px;
+    bottom:calc(92px + env(safe-area-inset-bottom));
+    transform:none;
+  }
+}
